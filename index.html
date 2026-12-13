@@ -46,7 +46,9 @@
   .shot { margin-top: clamp(32px, 5vh, 56px); border: 1px solid var(--line); overflow-x: auto; -webkit-overflow-scrolling: touch; }
   .shot img { display: block; width: 100%; height: auto; }
   .hint { display: none; margin-top: 10px; font-size: 15px; color: var(--muted); }
-  .vision h1, #path .result, #pillars h2, #pillars .lede, #flagships h2, #flagships .result { max-width: none; }
+  .vision h1, h2, .lede, .result { max-width: none; }
+  #path h2 { font-size: clamp(28px, 3.4vw, 47px); }
+  .nb { white-space: nowrap; }
 
   /* path */
   .path { background: var(--mist); }
@@ -123,7 +125,7 @@
   </div></section>
 
   <section id="path" class="sec path"><div class="in">
-    <h2>From technology partnerships to ecosystem-led growth</h2>
+    <h2>From technology partnerships to <span class="nb">ecosystem-led</span> growth</h2>
     <p class="lede">Leverage today&rsquo;s foundation. Accelerate existing opportunities. Create tomorrow&rsquo;s growth engines.</p>
     <ol class="stages">
       <li><h3>Today</h3><p class="aim">Leverage the foundation</p>
