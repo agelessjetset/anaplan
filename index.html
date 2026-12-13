@@ -63,10 +63,14 @@
   .stages ul li { padding: 7px 0; color: var(--ink); }
 
   /* pillars */
-  .rows { margin-top: clamp(36px, 6vh, 64px); border-bottom: 1px solid var(--line); }
-  .rows div { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 8px 40px; padding: 17px 0; border-top: 1px solid var(--line); align-items: baseline; }
-  .rows dt { font-size: clamp(19px, 1.7vw, 24px); font-weight: 650; color: var(--ink); letter-spacing: -.015em; }
-  .rows dd { color: var(--muted); }
+  .cols { margin-top: clamp(32px, 5vh, 52px); display: grid; grid-template-columns: repeat(8, 1fr); gap: 10px; padding: 0 14px; counter-reset: p; }
+  .cols li { counter-increment: p; background: var(--mist); padding: 22px 14px 26px; min-height: 300px; border-top: 6px solid var(--teal); }
+  .cols li::before { content: counter(p); display: block; font-size: 34px; font-weight: 700; color: var(--teal); line-height: 1; margin-bottom: 18px; letter-spacing: -.03em; }
+  .cols h3 { font-size: 16px; line-height: 1.18; letter-spacing: -.01em; }
+  .cols p { color: var(--muted); font-size: 14.5px; line-height: 1.4; margin-top: 10px; }
+  .base { background: var(--ink); color: var(--on-dark); padding: 16px 26px; text-align: center; font-size: 17px; }
+  .base b { color: var(--white); font-weight: 650; }
+  @media (max-width: 1150px) { .cols { grid-template-columns: repeat(4, 1fr); padding: 0 0 10px; } .cols li { min-height: 0; } }
 
   /* apps */
   .apps { background: var(--mist); }
@@ -88,7 +92,7 @@
     .stages > li { padding: 0 0 34px 26px; }
     .stages > li::before { position: absolute; left: -8px; top: 8px; margin: 0; }
     .stages h3 { margin-top: 0; }
-    .rows div { grid-template-columns: 1fr; }
+    .cols { grid-template-columns: repeat(2, 1fr); }
   }
   @media (max-width: 700px) { .shot img { width: 760px; max-width: none; } .hint { display: block; } }
   @media (max-width: 520px) { body { font-size: 17px; } }
@@ -129,16 +133,17 @@
   <section id="pillars" class="sec"><div class="in">
     <h2>Eight strategic pillars, one commercial mission</h2>
     <p class="lede">Leverage the ecosystem to accelerate innovation, distribution and profitable recurring revenue.</p>
-    <dl class="rows">
-      <div><dt>360&deg; strategic partnerships</dt><dd>Buy from, sell to, build with, sell with</dd></div>
-      <div><dt>Data-to-Decision ecosystem</dt><dd>Commercialize Snowflake and Databricks integrations</dd></div>
-      <div><dt>Hyperscaler revenue acceleration</dt><dd>Scale co-sell, marketplaces and eligible committed spend</dd></div>
-      <div><dt>Ecosystem-led market creation</dt><dd>Flagship: Anaplan for the AI Economy</dd></div>
-      <div><dt>Anaplan Everywhere and joint innovation</dt><dd>External agent distribution and Power of Three solutions</dd></div>
-      <div><dt>Partner apps and AI delivery</dt><dd>Scale partner-built applications and AI deployment</dd></div>
-      <div><dt>Role-based agent expansion</dt><dd>Extend agent skills, roles, workflows and adoption</dd></div>
-      <div><dt>Commercial and operational excellence</dt><dd>Joint business plans, adoption, pipeline and ARR</dd></div>
-    </dl>
+    <ol class="cols">
+      <li><h3>360&deg; strategic partnerships</h3><p>Buy from, sell to, build with, sell with</p></li>
+      <li><h3>Data-to-Decision ecosystem</h3><p>Commercialize Snowflake and Databricks integrations</p></li>
+      <li><h3>Hyperscaler revenue acceleration</h3><p>Scale co-sell, marketplaces and eligible committed spend</p></li>
+      <li><h3>Ecosystem-led market creation</h3><p>Flagship: Anaplan for the AI Economy</p></li>
+      <li><h3>Anaplan Everywhere and joint innovation</h3><p>External agent distribution and Power of Three solutions</p></li>
+      <li><h3>Partner apps and AI delivery</h3><p>Scale partner-built applications and AI deployment</p></li>
+      <li><h3>Role-based agent expansion</h3><p>Extend agent skills, roles, workflows and adoption</p></li>
+      <li><h3>Commercial and operational excellence</h3><p>Joint business plans, adoption, pipeline and ARR</p></li>
+    </ol>
+    <p class="base"><b>Outcomes:</b> incremental ARR, new markets, distribution, adoption and profitable growth</p>
   </div></section>
 
   <section id="apps" class="sec apps"><div class="in">
