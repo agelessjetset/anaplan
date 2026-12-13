@@ -21,6 +21,10 @@
   a { color: inherit; }
   a:focus-visible { outline: 2px solid var(--teal); outline-offset: 3px; }
   ul, ol { list-style: none; }
+  h1, h2 { text-wrap: balance; }
+  p, li { text-wrap: pretty; }
+  body { overflow-x: hidden; }
+  img { max-width: 100%; }
 
   .top { position: sticky; top: 0; z-index: 5; background: var(--white); display: flex; justify-content: space-between; gap: 24px;
          padding: 15px var(--pad); font-size: 15px; border-bottom: 1px solid var(--line); }
@@ -86,16 +90,37 @@
   footer { padding: 28px var(--pad); font-size: 15px; color: var(--muted); display: flex; flex-wrap: wrap; gap: 6px 32px; justify-content: space-between; border-top: 1px solid var(--line); }
 
   @media (max-width: 920px) {
-    .top nav { display: none; }
-    .stages, .two { grid-template-columns: 1fr; }
-    .stages { border-top: 0; border-left: 2px solid var(--ink); }
+    .top { flex-direction: column; gap: 6px; padding-top: 12px; padding-bottom: 0; }
+    .top nav { gap: 22px; overflow-x: auto; white-space: nowrap; margin: 0 calc(var(--pad) * -1); padding: 0 var(--pad); scrollbar-width: none; }
+    .top nav::-webkit-scrollbar { display: none; }
+    .top nav a { padding: 8px 0 12px; }
+    .top nav a.on { text-underline-offset: 8px; }
+    html { scroll-padding-top: 96px; }
+    .two { grid-template-columns: 1fr; }
+    .stages > li { padding-right: 20px; }
+  }
+  @media (max-width: 700px) {
+    .shot img { width: 760px; max-width: none; } .hint { display: block; }
+    .stages { grid-template-columns: 1fr; border-top: 0; border-left: 2px solid var(--ink); }
     .stages > li { padding: 0 0 34px 26px; }
     .stages > li::before { position: absolute; left: -8px; top: 8px; margin: 0; }
     .stages h3 { margin-top: 0; }
     .cols { grid-template-columns: repeat(2, 1fr); }
   }
-  @media (max-width: 700px) { .shot img { width: 760px; max-width: none; } .hint { display: block; } }
-  @media (max-width: 520px) { body { font-size: 17px; } }
+  @media (max-width: 520px) {
+    body { font-size: 17px; }
+    .top { font-size: 14px; }
+    .vision h1 { font-size: 29px; line-height: 1.06; }
+    .top p { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .sec { padding-top: 52px; padding-bottom: 56px; }
+    .cols { gap: 8px; } .cols li { padding: 16px 12px 18px; }
+    .cols h3 { font-size: 15.5px; } .cols p { font-size: 14px; }
+    .base { padding: 14px 16px; font-size: 15.5px; }
+    .do li { grid-template-columns: 34px 1fr; }
+    footer { flex-direction: column; }
+  }
+  @media (min-width: 1600px) { .in { max-width: 1360px; } }
+  @media (min-width: 1600px) { .vision h1 { font-size: 41px; } }
   @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
 </style>
 </head>
@@ -111,7 +136,7 @@
   <section id="vision" class="sec vision"><div class="in">
     <h1>Make Anaplan the decision infrastructure of the enterprise ecosystem.</h1>
     <figure class="shot">
-      <img src="vision.webp" width="1339" height="845" alt="Vision map: frontier AI labs (OpenAI, Anthropic, Google), enterprise data and AI platforms (Snowflake, Databricks) and hyperscalers (AWS, Microsoft, Google Cloud) feed Anaplan connected planning and decision-making, supported by the GSI and partner ecosystem, with three flagship initiatives: Anaplan for the AI Economy, Data-to-Decision Accelerator and Anaplan Everywhere.">
+      <img src="vision.webp" width="1339" height="845" decoding="async" alt="Vision map: frontier AI labs (OpenAI, Anthropic, Google), enterprise data and AI platforms (Snowflake, Databricks) and hyperscalers (AWS, Microsoft, Google Cloud) feed Anaplan connected planning and decision-making, supported by the GSI and partner ecosystem, with three flagship initiatives: Anaplan for the AI Economy, Data-to-Decision Accelerator and Anaplan Everywhere.">
     </figure>
     <p class="hint">Swipe sideways to see the whole map.</p>
   </div></section>
