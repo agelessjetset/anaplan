@@ -68,17 +68,6 @@
   .rows dt { font-size: clamp(19px, 1.7vw, 24px); font-weight: 650; color: var(--ink); letter-spacing: -.015em; }
   .rows dd { color: var(--muted); }
 
-  /* flagships */
-  .flag { background: var(--ink); color: var(--on-dark); }
-  .flag h2 { color: var(--white); }
-  .three { margin-top: clamp(40px, 7vh, 76px); display: grid; grid-template-columns: repeat(3, 1fr); }
-  .three li { padding: 4px 34px 8px; border-left: 1px solid rgba(255,255,255,.22); }
-  .three li:first-child { padding-left: 0; border-left: 0; }
-  .three h3 { color: var(--white); font-size: clamp(26px, 2.7vw, 38px); letter-spacing: -.025em; line-height: 1.04; min-height: 2.1em; }
-  .three .kind { color: var(--teal-light); font-weight: 600; margin: 14px 0 10px; }
-  .flag .result b { color: var(--white); }
-  .flag .result { color: var(--on-dark); }
-
   /* apps */
   .apps { background: var(--mist); }
   .two { margin-top: clamp(40px, 7vh, 76px); display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 48px 72px; }
@@ -94,13 +83,11 @@
 
   @media (max-width: 920px) {
     .top nav { display: none; }
-    .stages, .three, .two { grid-template-columns: 1fr; }
+    .stages, .two { grid-template-columns: 1fr; }
     .stages { border-top: 0; border-left: 2px solid var(--ink); }
     .stages > li { padding: 0 0 34px 26px; }
     .stages > li::before { position: absolute; left: -8px; top: 8px; margin: 0; }
     .stages h3 { margin-top: 0; }
-    .three li, .three li:first-child { padding: 0 0 30px; border: 0; }
-    .three h3 { min-height: 0; }
     .rows div { grid-template-columns: 1fr; }
   }
   @media (max-width: 700px) { .shot img { width: 760px; max-width: none; } .hint { display: block; } }
@@ -112,7 +99,7 @@
 <header class="top">
   <p><b>Susann Ulrich</b> &nbsp;Technology partnerships vision, December 2026</p>
   <nav id="nav">
-    <a href="#vision">Vision</a><a href="#path">Growth path</a><a href="#pillars">Pillars</a><a href="#flagships">Flagships</a><a href="#apps">Partner apps</a>
+    <a href="#vision">Vision</a><a href="#path">Growth path</a><a href="#pillars">Pillars</a><a href="#apps">Partner apps</a>
   </nav>
 </header>
 
@@ -152,19 +139,6 @@
       <div><dt>Role-based agent expansion</dt><dd>Extend agent skills, roles, workflows and adoption</dd></div>
       <div><dt>Commercial and operational excellence</dt><dd>Joint business plans, adoption, pipeline and ARR</dd></div>
     </dl>
-  </div></section>
-
-  <section id="flagships" class="sec flag"><div class="in">
-    <h2>Three flagship initiatives to create new growth</h2>
-    <ul class="three">
-      <li><h3>Anaplan for the AI Economy</h3><p class="kind">A new industry vertical</p>
-        <p>Help AI-native companies plan compute capacity, unit economics, infrastructure investment and profitable growth.</p></li>
-      <li><h3>Data-to-Decision Accelerator</h3><p class="kind">A joint data platform motion</p>
-        <p>Turn customers&rsquo; data and AI investments in Snowflake, Databricks and the hyperscalers into connected planning and action.</p></li>
-      <li><h3>Anaplan Everywhere</h3><p class="kind">A new distribution model</p>
-        <p>Bring Anaplan&rsquo;s planning and agents to where work happens: AI platforms, cloud marketplaces and partner-built applications.</p></li>
-    </ul>
-    <p class="result"><b>Also exploring:</b> an Agentic Office of the CFO, a potential multi-partner solution (for example, with OpenAI and PwC).</p>
   </div></section>
 
   <section id="apps" class="sec apps"><div class="in">
